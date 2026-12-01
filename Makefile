@@ -12,6 +12,7 @@ dev:
 	$(PY) code/13_pooled_exploratory.py
 exploratory:  # post-hoc robustness (reads holdout data; does not alter frozen outputs)
 	$(PY) code/14_exploratory_robustness.py
+	$(PY) code/15_macro_calendar.py
 report:  # reads saved T08/T09 raw outputs only
 	$(PY) code/10_report.py
 	cp output/figures/*.pdf paper/figures/
