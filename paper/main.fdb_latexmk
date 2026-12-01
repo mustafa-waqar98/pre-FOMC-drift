@@ -1,13 +1,13 @@
 # Fdb version 4
-["bibtex main"] 1796164913.5965 "main.aux" "main.bbl" "main" 1796164914.05811 0
+["bibtex main"] 1796165603.20633 "main.aux" "main.bbl" "main" 1796165611.50515 0
   "./references.bib" 1796164724.76084 2521 bd026891573cc714ccf29f075737cebc ""
   "/usr/share/texlive/texmf-dist/bibtex/bst/natbib/plainnat.bst" 1233624470 26816 ffe5423d2019860bad9f54bc402fac15 ""
-  "main.aux" 1796164913.9726 7475 d6f2cbe598ff49593f1817969569b4c8 "pdflatex"
+  "main.aux" 1796165611.42064 8162 15cb538073e8b653575857395ea6498e "pdflatex"
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
-["pdflatex"] 1796164913.61978 "main.tex" "main.pdf" "main" 1796164914.05837 0
+["pdflatex"] 1796165611.06798 "main.tex" "main.pdf" "main" 1796165611.50538 0
   "/etc/texmf/tex/latex/sandbox/graphics.cfg" 1795172207 976 b9c872088b0e8d55cdc2b8771cca88d5 ""
   "/etc/texmf/web2c/texmf.cnf" 1795172207 1229 7706eb4027717dda55cce69422de04e0 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex7.tfm" 1246382020 1004 54797486969f23fa377b128694d548df ""
@@ -120,18 +120,19 @@
   "figures/tab_robust.tex" 1796164724.76084 925 9ad767995f377fc587171ac7020beef7 ""
   "figures/tab_t14a.tex" 1796164868.29434 695 837e6b414ff8fa4031aec92f72484c5e ""
   "figures/tab_t14b.tex" 1796164868.29442 363 8d7ce8766e34438ae41ec79dc01f057e ""
-  "main.aux" 1796164913.9726 7475 d6f2cbe598ff49593f1817969569b4c8 "pdflatex"
-  "main.bbl" 1796164913.61668 2611 6beb9455c274a9e4a610390cf13ab337 "bibtex main"
-  "main.out" 1796164913.9726 2800 e325ac26cac1e02e1f3b60fbb716372d "pdflatex"
-  "main.tex" 1796164897.17197 2088 7de849521649284014f7370e449f3792 ""
+  "figures/tab_t15.tex" 1796165578.66443 548 68abb284cef6cafd515c9c3311a694f4 ""
+  "main.aux" 1796165611.42064 8162 15cb538073e8b653575857395ea6498e "pdflatex"
+  "main.bbl" 1796165603.22064 2611 6beb9455c274a9e4a610390cf13ab337 "bibtex main"
+  "main.out" 1796165611.42064 2800 e325ac26cac1e02e1f3b60fbb716372d "pdflatex"
+  "main.tex" 1796165610.96004 2157 9e347f1dd46523e6024b05242402149b ""
   "sections/appendix.tex" 1796164724.76243 4121 11caf4502da93666e06d9de4cd978458 ""
-  "sections/conclusion.tex" 1796164912.94423 1087 701cba27ee25f3e3dda22264356d8bd4 ""
+  "sections/conclusion.tex" 1796165602.59299 1165 c42527bc7ba573e876c5f7cd1465b1d4 ""
   "sections/data.tex" 1796164724.76243 2139 29343676e2bdd8e92a84c5c9bdf70548 ""
   "sections/design.tex" 1796164724.76243 3467 c03e5f887a7ca64745f21e3add4ef887 ""
-  "sections/discussion.tex" 1796164912.94398 2366 c08c4398c5bd95b2c9e4076edf2efb8e ""
+  "sections/discussion.tex" 1796165602.5925 2364 caa3610f6c04546ba83591419959534f ""
   "sections/introduction.tex" 1796164897.17232 2098 966091cf0da2407ef9281c0f9773f673 ""
   "sections/literature.tex" 1796164724.76243 2637 a7d078676e50127219eaaad2136ff497 ""
-  "sections/results.tex" 1796164897.1766 9093 38218d65bf2f574266ee5dc32cb44ae2 ""
+  "sections/results.tex" 1796165602.59213 10734 49185997398f30e2b53a481a2a605494 ""
   (generated)
   "main.aux"
   "main.log"

@@ -1,0 +1,252 @@
+{
+ "meetings_with_release": [
+  {
+   "date": "2020-04-29",
+   "bps": 263.4800194213945,
+   "releases": [
+    "GDP"
+   ]
+  },
+  {
+   "date": "2020-06-10",
+   "bps": -24.204579453256798,
+   "releases": [
+    "CPI"
+   ]
+  },
+  {
+   "date": "2020-09-16",
+   "bps": 16.94603463183153,
+   "releases": [
+    "RetailSales"
+   ]
+  },
+  {
+   "date": "2020-12-16",
+   "bps": 8.809080698400816,
+   "releases": [
+    "RetailSales"
+   ]
+  },
+  {
+   "date": "2021-11-03",
+   "bps": -11.902187079169842,
+   "releases": [
+    "ADP",
+    "ISM_Services",
+    "TreasuryRefunding"
+   ]
+  },
+  {
+   "date": "2021-12-15",
+   "bps": -20.544989925601236,
+   "releases": [
+    "RetailSales"
+   ]
+  },
+  {
+   "date": "2022-03-16",
+   "bps": 109.82060253792727,
+   "releases": [
+    "RetailSales"
+   ]
+  },
+  {
+   "date": "2022-05-04",
+   "bps": 29.331678268142248,
+   "releases": [
+    "ADP",
+    "ISM_Services",
+    "TreasuryRefunding"
+   ]
+  },
+  {
+   "date": "2022-06-15",
+   "bps": 98.4967366761688,
+   "releases": [
+    "RetailSales"
+   ]
+  },
+  {
+   "date": "2022-11-02",
+   "bps": -39.23600782947391,
+   "releases": [
+    "ADP",
+    "TreasuryRefunding"
+   ]
+  },
+  {
+   "date": "2023-02-01",
+   "bps": -47.94610955999944,
+   "releases": [
+    "ADP",
+    "ISM_Mfg",
+    "JOLTS",
+    "TreasuryRefunding"
+   ]
+  },
+  {
+   "date": "2023-05-03",
+   "bps": 31.17953153986144,
+   "releases": [
+    "ADP",
+    "ISM_Services",
+    "TreasuryRefunding"
+   ]
+  },
+  {
+   "date": "2023-06-14",
+   "bps": 109.47880208429177,
+   "releases": [
+    "PPI"
+   ]
+  },
+  {
+   "date": "2023-11-01",
+   "bps": 39.45942920411014,
+   "releases": [
+    "ADP",
+    "ISM_Mfg",
+    "JOLTS",
+    "TreasuryRefunding"
+   ]
+  },
+  {
+   "date": "2023-12-13",
+   "bps": 109.29656325248355,
+   "releases": [
+    "PPI"
+   ]
+  },
+  {
+   "date": "2024-01-31",
+   "bps": -76.02183463764136,
+   "releases": [
+    "ADP",
+    "ECI",
+    "TreasuryRefunding"
+   ]
+  },
+  {
+   "date": "2024-05-01",
+   "bps": -30.668894135449285,
+   "releases": [
+    "ADP",
+    "ISM_Mfg",
+    "JOLTS",
+    "TreasuryRefunding"
+   ]
+  },
+  {
+   "date": "2024-06-12",
+   "bps": 95.03879113240392,
+   "releases": [
+    "CPI"
+   ]
+  },
+  {
+   "date": "2024-07-31",
+   "bps": 135.91444834405922,
+   "releases": [
+    "ADP",
+    "ECI",
+    "TreasuryRefunding"
+   ]
+  },
+  {
+   "date": "2025-07-30",
+   "bps": 22.1668408400708,
+   "releases": [
+    "ADP",
+    "GDP",
+    "TreasuryRefunding"
+   ]
+  },
+  {
+   "date": "2025-12-10",
+   "bps": -8.937471752454382,
+   "releases": [
+    "ECI"
+   ]
+  },
+  {
+   "date": "2026-03-18",
+   "bps": 0.8598077012440869,
+   "releases": [
+    "PPI"
+   ]
+  },
+  {
+   "date": "2026-06-17",
+   "bps": 71.87937647214031,
+   "releases": [
+    "RetailSales"
+   ]
+  }
+ ],
+ "ordinary_macro_premium": {
+  "with_release": 3.158332607345151,
+  "without": 4.354588830972749,
+  "diff": -1.1962562236275938,
+  "se": 5.341571478616159,
+  "wild_p": 0.851
+ },
+ "fed_vs_same_status": {
+  "all": {
+   "n": 52,
+   "diff": 50.681981086534265,
+   "cluster_se": 22.120732909406307,
+   "wild_p": 0.06,
+   "year_p": 0.058501994906736327
+  },
+  "clean": {
+   "n": 29,
+   "diff": 39.705213373596884,
+   "cluster_se": 29.366390934783254,
+   "wild_p": 0.236,
+   "year_p": 0.16554172378415136
+  },
+  "with_release": {
+   "n": 23,
+   "diff": 64.52225342023789,
+   "cluster_se": 11.691456810981398,
+   "wild_p": 0.04,
+   "year_p": 0.007028390282761002
+  }
+ },
+ "day_regression": {
+  "const": {
+   "coef": -13.66205448604493,
+   "se": 6.983215588024172,
+   "wild_p": NaN
+  },
+  "FOMC": {
+   "coef": 34.61956594562075,
+   "se": 26.381104079909033,
+   "wild_p": 0.261
+  },
+  "Macro": {
+   "coef": -1.035393683665154,
+   "se": 5.100055100805051,
+   "wild_p": 0.875
+  },
+  "FOMC x Macro": {
+   "coef": -0.1355507102656648,
+   "se": 19.949039477483282,
+   "wild_p": 1.0
+  },
+  "VIX_lag": {
+   "coef": 0.8663154154696175,
+   "se": 0.36518050522788764,
+   "wild_p": 0.409
+  }
+ },
+ "clean_primary": {
+  "n": 29,
+  "n_calm": 5,
+  "mean": 38.17239368277158,
+  "anx_premium": 40.88999719226482,
+  "anx_premium_se": 28.76821433481277,
+  "wild_p": 0.209
+ }
+}

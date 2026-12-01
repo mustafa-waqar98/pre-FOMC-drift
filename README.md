@@ -21,9 +21,10 @@ Does the pre-FOMC equity return drift survive after 2020, and is it concentrated
 | Does it reverse after the statement? | 1:45pm to 4pm vs matched days | -12.8 bps, p 0.27: no significant reversal |
 | Is it driven by news days? | Drop 2020-04-29 (remdesivir), 2020-11-05 (post-election), 2021-01-27 (GameStop) | Mean 30.0 to 34.0 bps; VIX slope falls from 5.02 to 1.48 (p 0.73) |
 | Is the calm cell precise? | Robust SE (9 meetings in 3 years) | 40.4 bps, 95% CI [-16.3, 97.1]; the clustered CI is not reliable |
+| Is it other scheduled data (CPI, retail sales, ADP, refunding...)? | Release calendar from ALFRED and Treasury (`code/15`, `data/raw/econ_calendar`) | 23 of 52 windows contain a tier-1 release; they average 38.4 bps vs 38.2 without. Ordinary days with releases earn no more (-1.2 bps, p 0.85) |
 | Is it tradable? | Long E-mini prior 4pm to 1:45pm, 1 bp round trip | 38.4 bps net per trade, hit rate 63%, Sharpe ~1.3 annualized, worst -166 bps, 5 of 7 years positive; ~3 bps gross in 2010-2019 |
 
-Bottom line: the drift returned after 2020 at roughly 30 to 40 bps a meeting, concentrated overnight and robust in level, but with seven independent years it is not conclusive, and it is not concentrated in high-VIX meetings. Not controlled: other scheduled macro releases inside the window (no economic calendar in the data).
+Bottom line: the drift returned after 2020 at roughly 30 to 40 bps a meeting, concentrated overnight and robust in level, but with seven independent years it is not conclusive, and it is not concentrated in high-VIX meetings. Other scheduled macro releases do not explain it.
 
 ## Layout
 `data/raw` (inputs, never edited; includes `fomc_release_times_verified.csv`), `data/processed`, `code` (numbered pipeline), `output` (tables, figures, raw run outputs), `paper` (LaTeX), `docs` (plan, amendment, referee review, data dictionary, run log).

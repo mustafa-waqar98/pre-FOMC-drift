@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.11.25)  1 DEC 2026 16:41
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.11.25)  1 DEC 2026 16:53
 entering extended mode
 **main.tex
 (./main.tex
@@ -383,21 +383,21 @@ Package pdftex.def Info: figures/fig2_state_means.pdf  used on input line 10.
 (pdftex.def)             Requested size: 281.85587pt x 199.65662pt.
 [4] (./figures/tab_robust.tex) [5] [6 <./figures/fig1_holdout_scatter.pdf>] [7 
 <./figures/fig2_state_means.pdf>] (./figures/tab_t14a.tex) (./figures/tab_t14b.
-tex)) (./sections/discussion.tex) (./sections/conclusion.tex [8]) (./main.bbl) 
-(./sections/appendix.tex
+tex) (./figures/tab_t15.tex)) (./sections/discussion.tex [8]) (./sections/concl
+usion.tex) [9] (./main.bbl) (./sections/appendix.tex
 Underfull \hbox (badness 1205) in paragraph at lines 26--26
 []\OT1/cmr/m/n/10 Cluster (cal-en-dar year, a pro-vi-sional proxy for volatil-i
 ty
  []
 
-[9] [10]
-<figures/fig3_dev_sensitivity.pdf, id=337, 419.166pt x 231.26399pt>
+[10]
+<figures/fig3_dev_sensitivity.pdf, id=340, 419.166pt x 231.26399pt>
 File: figures/fig3_dev_sensitivity.pdf Graphic file (type pdf)
 <use figures/fig3_dev_sensitivity.pdf>
 Package pdftex.def Info: figures/fig3_dev_sensitivity.pdf  used on input line 6
 7.
 (pdftex.def)             Requested size: 399.29463pt x 220.30295pt.
-) [11 <./figures/fig3_dev_sensitivity.pdf>] (./main.aux)
+) [11] [12 <./figures/fig3_dev_sensitivity.pdf>] (./main.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
@@ -406,13 +406,13 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: E325AC26CAC1E02E1F3B60FBB716372D;2800.
  ) 
 Here is how much of TeX's memory you used:
- 10778 strings out of 476106
- 163466 string characters out of 5793932
+ 10790 strings out of 476106
+ 163684 string characters out of 5793932
  1942975 words of memory out of 5000000
- 32552 multiletter control sequences out of 15000+600000
+ 32558 multiletter control sequences out of 15000+600000
  569888 words of font info for 81 fonts, out of 8000000 for 9000
  59 hyphenation exceptions out of 8191
- 75i,13n,79p,1577b,467s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,13n,79p,1577b,505s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></us
 r/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/shar
 e/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texl
@@ -426,10 +426,10 @@ cm/cmr8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy1
 0.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb><
 /usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb></usr/s
 hare/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb>
-Output written on main.pdf (11 pages, 254945 bytes).
+Output written on main.pdf (12 pages, 258336 bytes).
 PDF statistics:
- 467 PDF objects out of 1000 (max. 8388607)
- 284 compressed objects within 3 object streams
- 61 named destinations out of 1000 (max. 500000)
+ 476 PDF objects out of 1000 (max. 8388607)
+ 292 compressed objects within 3 object streams
+ 64 named destinations out of 1000 (max. 500000)
  160 words of extra memory for PDF output out of 10000 (max. 10000000)
 

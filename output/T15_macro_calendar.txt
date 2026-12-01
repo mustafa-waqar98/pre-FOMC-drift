@@ -1,0 +1,45 @@
+T15 macro-release control (exploratory). Holdout: 52 meetings, 1552 non-meeting days
+
+== 1. Meetings with a tier-1 release inside the window
+2020-04-29    263.5 bps  GDP
+2020-06-10    -24.2 bps  CPI
+2020-09-16     16.9 bps  RetailSales
+2020-12-16      8.8 bps  RetailSales
+2021-11-03    -11.9 bps  ADP, ISM_Services, TreasuryRefunding
+2021-12-15    -20.5 bps  RetailSales
+2022-03-16    109.8 bps  RetailSales
+2022-05-04     29.3 bps  ADP, ISM_Services, TreasuryRefunding
+2022-06-15     98.5 bps  RetailSales
+2022-11-02    -39.2 bps  ADP, TreasuryRefunding
+2023-02-01    -47.9 bps  ADP, ISM_Mfg, JOLTS, TreasuryRefunding
+2023-05-03     31.2 bps  ADP, ISM_Services, TreasuryRefunding
+2023-06-14    109.5 bps  PPI
+2023-11-01     39.5 bps  ADP, ISM_Mfg, JOLTS, TreasuryRefunding
+2023-12-13    109.3 bps  PPI
+2024-01-31    -76.0 bps  ADP, ECI, TreasuryRefunding
+2024-05-01    -30.7 bps  ADP, ISM_Mfg, JOLTS, TreasuryRefunding
+2024-06-12     95.0 bps  CPI
+2024-07-31    135.9 bps  ADP, ECI, TreasuryRefunding
+2025-07-30     22.2 bps  ADP, GDP, TreasuryRefunding
+2025-12-10     -8.9 bps  ECI
+2026-03-18      0.9 bps  PPI
+2026-06-17     71.9 bps  RetailSales
+23 of 52 meetings; mean with release 38.4, without 38.2 bps; non-meeting days: 0.38 share with a tier-1 release
+
+== 2. Ordinary days: windows with vs without a tier-1 release
+with release 3.2 bps (n=586), without 4.4 (n=966); difference -1.2 (cluster se 5.3, wild p=0.851)
+
+== 3. Fed windows vs the 5 nearest-VIX non-meeting days with the SAME release status
+all meetings                                   n= 52 diff=  50.7 bps  cluster se= 22.1  wild p=0.060  year-level p=0.059
+meetings with no tier-1 release                n= 29 diff=  39.7 bps  cluster se= 29.4  wild p=0.236  year-level p=0.166
+meetings with a tier-1 release                 n= 23 diff=  64.5 bps  cluster se= 11.7  wild p=0.040  year-level p=0.007
+
+== 4. All holdout days: r = a + b*FOMC + c*Macro + d*FOMC*Macro + e*VIX_lag, clustered by year
+const           -13.66 (se  6.98) wild p=nan
+FOMC             34.62 (se 26.38) wild p=0.261
+Macro            -1.04 (se  5.10) wild p=0.875
+FOMC x Macro     -0.14 (se 19.95) wild p=1.000
+VIX_lag           0.87 (se  0.37) wild p=0.409
+
+== 5. Primary specification on meetings without a tier-1 release
+n=29 (calm 5), mean 38.2 bps, anxious premium 40.9 (se 28.8, wild p=0.209)
