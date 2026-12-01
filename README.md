@@ -1,5 +1,7 @@
 # Pre-FOMC announcement drift after 2020
 
+**Project site:** https://mustafa-waqar98.github.io/pre-FOMC-drift/ (results, robustness, trading, every meeting, methods).
+
 Does the pre-FOMC equity return drift survive after 2020, and is it concentrated in high-uncertainty (high-VIX) meetings? The specification, state threshold (VIX 15.07, the 2010-2019 median) and inference were frozen in `docs/PRE_ANALYSIS_PLAN.md` (tag `spec-frozen`) before the 2020-2026 holdout was run, once.
 
 ## Main results
