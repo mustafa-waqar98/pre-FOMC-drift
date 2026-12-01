@@ -5,7 +5,7 @@ Build: `cd paper && latexmk -pdf main.tex` compiles with no errors, no undefined
 ## Main concerns
 1. Calm cell has n=9 in the holdout, so the state contrast b is weakly identified; the paper must keep describing it as under-powered (it does).
 2. Only seven episode clusters: wild-bootstrap p-values are the headline inference; the continuous VIX slope (t=2.48) should not be read as a rejection.
-3. Matched-VIX placebo (Fed minus non-Fed +55.5 bps) shows a meeting-window return, not a state-dependent one; keep the interpretation paragraph scoped to that.
+3. Matched-VIX placebo (Fed minus non-Fed +55.5 bps in the frozen single draw; 38.7 bps averaged, year-level p about 0.09, see F9) shows a meeting-window return, not a state-dependent one; keep the interpretation paragraph scoped to that.
 4. Secondary tests (T09) are exploratory and run once; none rejects at 5%. No press=0 meetings exist, so the press-conference comparison cannot be made.
 5. Holdout was run once (T08); no rerun is permitted.
 
@@ -20,3 +20,12 @@ Build: `cd paper && latexmk -pdf main.tex` compiles with no errors, no undefined
 - Remaining limits (inherent): 7 year clusters, nine calm holdout meetings, futures instead of cash index, no pre-2010 intraday data, press-conference subsample excludes 2020 (run-once rule).
 - F8 Added exploratory CIs and pooled test (code/13, paper Section 5.2): holdout anxious premium 95% CI [-10.6, 86.2]; pooled contrast 13.2 bps (wild p=0.163), pooled slope 3.47 bps/pt (wild p=0.075). Post-hoc, labelled exploratory.
 - Databento covers CME e-mini only from 2010, so it cannot supply pre-2010 intraday data; it could extend 2026 meetings as they occur.
+
+## F9 Edge-case review (2026-12-01, exploratory, code/14)
+- Placebo: the frozen statistic is one random draw among 5 nearest-VIX days, drawn once, with a sign-flip p that treats meetings as independent. Redraws: median 38.7 bps (5-95%: 20.6-57.5); 55.5 is an upper-tail draw. Averaged-match difference 38.7 bps, wild p 0.096, year-level p 0.087. Headline wording changed to "about 39 bps, suggestive".
+- VIX slope: wild p 0.217 even in the frozen sample (t=2.48 was asymptotic); falls to 1.48 without 2020-04-29 and 2020-11-05. Not reported as evidence for state dependence.
+- Calm cell: 9 meetings in 3 years; clustered SE (5.4-6.0) is unreliable; robust 95% CI [-16.3, 97.1].
+- News days identified: 2020-04-29 remdesivir results, 2020-11-05 post-election rally (meeting moved to Thursday), 2021-01-27 GameStop selloff.
+- Mechanics: excess return is overnight (36.6 of 38.7 bps); about a quarter is a Wednesday effect (27.7 bps vs same-weekday matches); no significant post-statement reversal; window end and rf treatment immaterial (futures returns should not have rf subtracted; effect 1.15 bps).
+- Trade: 38.4 bps net per trade at 1 bp cost, hit rate 0.63, annualized Sharpe about 1.3, worst -166 bps, 5/7 years positive; 2010-19 earned about 3 bps gross.
+- Open: no control for other scheduled macro releases inside the window (no economic calendar in the data).
