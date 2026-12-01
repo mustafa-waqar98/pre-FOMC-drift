@@ -1,0 +1,47 @@
+T14 exploratory robustness (post-hoc). Holdout n=52 meetings, 7 year clusters, 1552 non-meeting days
+
+== 1. Matched-VIX placebo
+frozen single draw (T08): 55.5 bps; same statistic over 1000 seeds: 5%=20.6 median=38.7 95%=57.5; share of draws >= frozen: 0.072
+raw: FOMC mean 38.3 minus all non-meeting days 3.9 = 34.4 bps
+difference vs AVERAGE of 5 nearest-VIX non-meeting days:
+all meetings                 n= 52 diff=  38.7 bps  cluster se= 18.8  wild p=0.096  year-level t= 2.05 (p=0.087, 7 yrs)  meeting-level sign-flip p=0.0020
+anxious                      n= 43 diff=  40.5 bps  cluster se= 22.3  wild p=0.153  year-level t= 1.94 (p=0.101, 7 yrs)  meeting-level sign-flip p=0.0045
+calm                         n=  9 diff=  30.1 bps  cluster se=  5.0  wild p=0.265  year-level t= 5.08 (p=0.037, 3 yrs)  meeting-level sign-flip p=0.2819
+excluding 2020               n= 45 diff=  26.9 bps  cluster se= 17.2  wild p=0.164  year-level t= 1.57 (p=0.177, 6 yrs)  meeting-level sign-flip p=0.0215
+leave-one-year-out diff: 2020: 26.9, 2021: 51.3, 2022: 29.3, 2023: 40.0, 2024: 42.6, 2025: 38.7, 2026: 42.0
+
+== 2. News days
+2020-04-29 (remdesivir trial results): window return 263.5 bps, lagged VIX 42.0, anxious=1
+2020-11-05 (post-election rally): window return 226.0 bps, lagged VIX 37.6, anxious=1
+2021-01-27 (GameStop short-squeeze selloff): window return -165.3 bps, lagged VIX 21.6, anxious=1
+all 52 (frozen sample)         n=52 mean= 38.3  anxPrem= 37.8 (se 19.8, wild p=0.149)  b=  -2.6 (wild p=0.946)  VIX slope= 5.02 (se 2.02, t= 2.48, wild p=0.217)  placebo diff= 38.7
+excl. 2020-04-29, 2020-11-05   n=50 mean= 30.0  anxPrem= 27.7 (se 18.2, wild p=0.173)  b= -12.7 (wild p=0.609)  VIX slope= 1.48 (se 1.82, t= 0.81, wild p=0.734)  placebo diff= 29.7
+excl. all three news days      n=49 mean= 34.0  anxPrem= 32.6 (se 15.7, wild p=0.121)  b=  -7.8 (wild p=0.672)  VIX slope= 1.77 (se 1.61, t= 1.10, wild p=0.634)  placebo diff= 34.0
+
+== 3. Calm cell
+calm meetings n=9 in 3 years {2020: np.int64(1), 2023: np.int64(4), 2024: np.int64(4)}; mean=40.4; year-cluster se=6.0 (only 3 clusters, unreliable); robust se=24.6; 95% CI (t, 8 df) [-16.3, 97.1]
+
+== 4. Where in the window: overnight (prior 4pm to 9:45am) vs intraday (9:45am to 1:45pm), vs matched days
+overnight part               n= 52 diff=  36.6 bps  cluster se= 14.7  wild p=0.060  year-level t= 2.53 (p=0.045, 7 yrs)  meeting-level sign-flip p=0.0005
+intraday part                n= 52 diff=   2.2 bps  cluster se=  5.4  wild p=0.726  year-level t= 0.40 (p=0.706, 7 yrs)  meeting-level sign-flip p=0.6612
+
+== 5. Weekday: compare with non-meeting windows ending on the same weekday (and nearest VIX)
+vs same-weekday, same-VIX days n= 52 diff=  27.7 bps  cluster se= 20.5  wild p=0.231  year-level t= 1.22 (p=0.270, 7 yrs)  meeting-level sign-flip p=0.0520
+non-meeting Wednesday windows: mean 8.5 bps (n=291)
+
+== 6. After the statement: 1:45pm to 4:00pm on meeting days (includes the 2pm statement and press conference)
+post-statement vs matched    n= 52 diff= -12.8 bps  cluster se= 10.7  wild p=0.272  year-level t=-1.38 (p=0.217, 7 yrs)  meeting-level sign-flip p=0.4038
+correlation of pre-window and post-statement returns across meetings: -0.05; mean post-statement -12.0 bps
+
+== 7. Measurement: window end 1:30pm; futures return without subtracting rf (a futures position is already an excess return)
+window ends 1:30pm           n= 52 diff=  39.3 bps  cluster se= 17.8  wild p=0.096  year-level t= 2.17 (p=0.074, 7 yrs)  meeting-level sign-flip p=0.0025
+no rf subtraction            n= 52 diff=  38.8 bps  cluster se= 18.9  wild p=0.096  year-level t= 2.05 (p=0.086, 7 yrs)  meeting-level sign-flip p=0.0020
+mean rf deducted per window: 1.15 bps
+
+outlier-resistant: median 21.8 bps, 10% trimmed mean 35.2; positive 33/52 = 0.63 vs 0.55 on non-meeting days (binomial p=0.129)
+
+== 8. As a trade: long one E-mini from prior 4pm to 1:45pm, eight times a year, net of 1 bp per round trip
+net mean 38.4 bps/trade, sd 80.8, hit rate 0.63, best 262, worst -166; Sharpe per trade 0.48, x sqrt(8) = 1.34; max drawdown -265 bps (cumulative, in trade units)
+net P&L by year (bps on notional): 2020: 610, 2021: -198, 2022: 690, 2023: 208, 2024: 409, 2025: 315, 2026: -36
+years with positive P&L: 5/7; P&L excluding the two 2020 news days: 1510 of 1998 bps
+caveats: fills assumed at the last trade at each clock time; no slippage beyond one tick; 2020-26 only, the same rule earned about 3 bps a trade gross in 2010-19.
