@@ -1,6 +1,6 @@
 # Reproducibility. The holdout scripts (08, 09) are run-once and deliberately NOT in `all`.
 PY = python3 -I
-.PHONY: all test dev report paper exploratory
+.PHONY: all test dev report paper exploratory site
 all: test dev report paper
 test:
 	for t in tests/test_*.py; do python3 $$t || exit 1; done
@@ -18,3 +18,5 @@ report:  # reads saved T08/T09 raw outputs only
 	cp output/figures/*.pdf paper/figures/
 paper:
 	cd paper && latexmk -pdf -interaction=nonstopmode main.tex
+site:  # project website (reads saved outputs; deployed by .github/workflows/pages.yml)
+	$(PY) code/16_site.py
