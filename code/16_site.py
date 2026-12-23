@@ -40,6 +40,7 @@ NEWS = {"2020-04-29": "Remdesivir trial results", "2020-11-05": "Post-election r
 ho["news"] = ho.date.map(NEWS).fillna("")
 
 R = json.load(open("output/tables/exploratory_robustness.json"))
+LIVE = json.load(open("output/tables/live_record.json")) if os.path.exists("output/tables/live_record.json") else {"meetings": [], "n_recorded": 0}
 M = json.load(open("output/tables/macro_calendar.json"))
 T = R["trade"]
 
@@ -75,12 +76,13 @@ DATA = dict(
                  n=[int(ho.macro1.sum()), int((ho.macro1 == 0).sum())]),
     pnl=dict(x=ho.date.tolist(), cum=ho.net.cumsum().round(1).tolist(), dd=(ho.net.cumsum() - ho.net.cumsum().cummax()).round(1).tolist(),
              years=list(T["pnl_by_year"].keys()), yv=[round(v) for v in T["pnl_by_year"].values()]),
+    live=LIVE,
     draws=dict(p5=round(R["placebo"]["draws_p5"], 1), p50=round(R["placebo"]["draws_median"], 1), p95=round(R["placebo"]["draws_p95"], 1)),
 )
 
 # ---------------------------------------------------------------------------------------------- pages
 PAGES = [("index", "Overview"), ("evidence", "Evidence"), ("uncertainty", "Uncertainty"), ("robustness", "Robustness"),
-         ("trading", "Trading"), ("meetings", "Meetings"), ("methods", "Methods")]
+         ("trading", "Trading"), ("meetings", "Meetings"), ("live", "Live record"), ("methods", "Methods")]
 P = R["placebo"]
 TAPE = [("HOLDOUT", "52 meetings, 2020–26"), ("MEAN WINDOW", f"{ho.rb.mean():.1f}bp"), ("VS SAME-VIX DAYS", f"+{P['all']['diff']:.1f}bp"),
         ("YEAR-LEVEL P", f"{P['all']['year_p']:.2f}"), ("OVERNIGHT", f"{R['split']['overnight']['diff']:.1f}bp"),
@@ -236,6 +238,16 @@ DRAW['c-pnl']=id=>{const c=C(),d=D.pnl;
 DRAW['c-pnlyr']=id=>{const c=C(),d=D.pnl;
  Plotly.react(id,[{type:'bar',x:d.years,y:d.yv,marker:{color:d.yv.map(v=>v>=0?c.accent:c.bad)},text:d.yv.map(v=>(v>0?'+':'')+v),textposition:'outside',cliponaxis:false,textfont:{color:c.ink},hovertemplate:'%{x}: %{y}bp<extra></extra>'}],
  L(c,{yaxis:{title:{text:'Net P&L, bp of notional',font:{size:12}},gridcolor:c.grid,zerolinecolor:c.ink2},showlegend:false}),CFG);};
+DRAW['c-live']=id=>{const c=C(),d=D.live.meetings.filter(r=>r.status==='recorded'||r.status==='no decision (placebo)');
+ const x=d.map(r=>r.date),win=d.map(r=>r.window_bp),mat=d.map(r=>r.matched_bp),pl=d.map(r=>r.status!=='recorded');
+ const all=win.concat(mat),lo=Math.min(0,...all),hi=Math.max(0,...all);
+ Plotly.react(id,[{type:'bar',name:'Fed window',x:x,y:win,marker:{color:d.map((r,i)=>pl[i]?c.context:(win[i]>=0?c.accent:c.bad))},
+  text:win.map(v=>(v>0?'+':'')+v.toFixed(1)),textposition:'outside',cliponaxis:false,textfont:{color:c.ink},
+  customdata:d.map(r=>[r.vix_lag,r.overnight_bp,r.morning_bp,r.after_bp]),
+  hovertemplate:'%{x}<br>window %{y:.1f}bp<br>overnight %{customdata[1]:.1f} · morning %{customdata[2]:.1f}<br>after 1:45pm %{customdata[3]:.1f}<br>VIX a week before %{customdata[0]:.1f}<extra></extra>'},
+  {type:'scatter',mode:'markers',name:'5 ordinary days with the nearest VIX',x:x,y:mat,marker:{symbol:'line-ew',size:26,line:{color:c.ink2,width:2.5}},
+  hovertemplate:'%{x}<br>matched ordinary days %{y:.1f}bp<extra></extra>'}],
+ L(c,{bargap:d.length<4?.75:.55,yaxis:{title:{text:'Prior 4pm close to 1:45pm, bp',font:{size:12}},gridcolor:c.grid,zerolinecolor:c.ink2,range:[lo-0.18*(hi-lo)-5,hi+0.15*(hi-lo)+5]},xaxis:{type:'category',gridcolor:'rgba(0,0,0,0)',linecolor:c.axis}}),CFG);};
 DRAW['c-draws']=id=>{const c=C(),d=D.draws;
  Plotly.react(id,[{type:'scatter',mode:'lines',x:[d.p5,d.p95],y:[0,0],line:{color:c.context,width:10},hoverinfo:'skip'},
   {type:'scatter',mode:'markers+text',x:[d.p50],y:[0],marker:{size:14,color:c.accent},text:['median '+d.p50],textposition:'top center',textfont:{color:c.ink},hoverinfo:'skip'},
@@ -412,6 +424,39 @@ body = f"""<section style="margin-top:28px"><div class="tabs" role="group" aria-
 <th>Vs 5 nearest-VIX days, bp</th><th class="l">Releases and news that morning</th></tr></thead><tbody>{''.join(tr)}</tbody></table></div>
 <p class="note">Window: prior 4pm close to 1:45pm, statement at 2:00pm. Excess of the daily risk-free rate. September 2026 is excluded (futures roll window).</p></section>"""
 open("site/meetings.html", "w").write(page("meetings", "Every holdout meeting", "All 52 scheduled meetings from January 2020 to July 2026, with the window return, the state, the comparison with matched ordinary days, and what else came out that morning.", body))
+
+# ---- Live record
+LV = LIVE
+done = [r for r in LV["meetings"] if r["status"] == "recorded"]
+def lrow(r):
+    st = r["status"]
+    if st in ("recorded", "no decision (placebo)"):
+        tag = ('<span class="pill">one contract</span>' if r.get("same_contract_fix") else "") + (f'<span class="pill">{r["note"]}</span>' if r.get("note") else "")
+        return (f'<tr><td class="l" style="white-space:nowrap">{r["date"]}</td><td class="l">{"Recorded" if st == "recorded" else "No decision (placebo)"}</td><td>{r["window_bp"]:+.1f}</td>'
+                f'<td>{r["overnight_bp"]:+.1f}</td><td>{r["morning_bp"]:+.1f}</td><td>{r["after_bp"]:+.1f}</td><td>{r["vix_lag"]:.1f}</td>'
+                f'<td class="l">{"Anxious" if r["anxious"] else "Calm"}</td><td>{r["diff_bp"]:+.1f}</td><td class="l">{tag}</td></tr>')
+    label = {"upcoming": "Upcoming", "awaiting data": "Awaiting prices", "awaiting same-contract prices": "Awaiting prices"}.get(st, st.capitalize())
+    note = f'<span class="pill">{r["note"]}</span>' if r.get("note") else ""
+    return f'<tr style="color:var(--muted)"><td class="l" style="white-space:nowrap">{r["date"]}</td><td class="l">{label}</td><td></td><td></td><td></td><td></td><td></td><td class="l"></td><td></td><td class="l">{note}</td></tr>'
+if done:
+    lk = kpis([("Meetings recorded", f'{len(done)}', f'since October 2026'), ("Mean window", f'{LV["mean_window_bp"]:+.1f}bp', "prior 4pm close to 1:45pm"),
+               ("Vs same-VIX days", f'{LV["mean_diff_bp"]:+.1f}bp', "average of 5 nearest-VIX ordinary days"),
+               ("Positive", f'{LV["positive"]} of {len(done)}', f'overnight part {LV["mean_overnight_bp"]:+.1f}bp')])
+    lchart = card("Each meeting since the holdout", "Bars: the Fed window. Dashes: the same window on the 5 ordinary days since 2020 with the closest VIX a week before.", "c-live", "", "chart short")
+else:
+    lk = kpis([("Meetings recorded", "0", "first update pending"), ("Prices through", LV.get("last_price_date", "–"), "E-mini one-minute bars"),
+               ("Awaiting prices", str(len(LV.get("pending", []))), (", ".join(LV.get("pending", [])) + ": filled at the next update") if LV.get("pending") else "none"), ("Next meeting", LV.get("next_meeting") or "–", "statement at 2:00pm")])
+    lchart = '<div class="card"><h3>No meetings recorded yet</h3><p class="note">The first update fills in the meetings that have passed. The chart appears once at least one is recorded.</p></div>'
+upd = f'Updated {LV.get("updated", "–")} · prices through {LV.get("last_price_date", "–")} · next meeting {LV.get("next_meeting") or "–"}'
+body = lk + f"""<section><div class="kicker">Out of sample, after the holdout</div><h2>Does it keep going?</h2>
+<p class="sub">The frozen test ended with September 2026. Each scheduled meeting since then is added here with the same window and state, checked automatically the morning after each meeting. With a handful of meetings this is a record, not a test: one meeting's standard deviation is about 80bp.</p>
+{lchart}<p class="note">{upd}</p></section>
+<section><div class="card" style="overflow-x:auto"><table><thead><tr><th class="l">Meeting</th><th class="l">Status</th><th>Window, bp</th><th>Overnight</th><th>Morning</th><th>After 1:45pm</th>
+<th>VIX a week before</th><th class="l">State</th><th>Vs same-VIX days, bp</th><th class="l">Note</th></tr></thead><tbody>{''.join(lrow(r) for r in LV["meetings"])}</tbody></table></div>
+<p class="note">Overnight: prior 4pm to 9:45am. Morning: 9:45am to 1:45pm. After: 1:45pm to 4pm, which includes the statement. Returns are futures returns with no risk-free deduction (about 1bp).
+Every window is priced on one futures contract: when the most-traded contract changes inside a window, both prices are taken from the contract traded at the end of it.
+The 27 October 2027 meeting makes no policy decision, so its window is a placebo and is not counted. Source: <code>code/17_live_record.py</code>, <code>data/live/</code>.</p></section>"""
+open("site/live.html", "w").write(page("live", "Live record", "Every scheduled FOMC meeting after the frozen holdout, added automatically after each meeting.", body))
 
 # ---- Methods
 body = f"""<section style="margin-top:28px"><div class="kicker">Design</div><h2>One test, fixed before the data were seen</h2>

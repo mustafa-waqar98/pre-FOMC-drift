@@ -4,6 +4,8 @@
 
 Does the pre-FOMC equity return drift survive after 2020, and is it concentrated in high-uncertainty (high-VIX) meetings? The specification, state threshold (VIX 15.07, the 2010-2019 median) and inference were frozen in `docs/PRE_ANALYSIS_PLAN.md` (tag `spec-frozen`) before the 2020-2026 holdout was run, once.
 
+> **Open issue (2026-12-23).** 11 of the 52 holdout windows start on one futures contract and end on the next, so the price gap between contracts is counted as a return. Without those windows the holdout mean is 21.7 bps rather than 38.3. The fix (pricing both ends on one contract) is in `code/18_roll_fix.py`. See `docs/ROLL_ISSUE.md`. The numbers below are the frozen run, kept as run.
+
 ## Main results
 - Holdout (52 scheduled meetings, 2020-2026): mean excess window return 38.3 bps, about 39 bps above non-meeting days with similar VIX. The frozen single-draw placebo reports +55.5 bps (p = 0.002, meetings treated as independent); redrawn and averaged it is 38.7 bps, and with year clustering p is about 0.09 (`code/14`, below).
 - Anxious-state premium 37.8 bps (year-clustered wild bootstrap p = 0.149); anxious-minus-calm contrast -2.6 bps (p = 0.946) against +19.2 bps in development. Power is limited: seven year clusters, nine calm meetings.
@@ -27,6 +29,9 @@ Does the pre-FOMC equity return drift survive after 2020, and is it concentrated
 | Is it tradable? | Long E-mini prior 4pm to 1:45pm, 1 bp round trip | 38.4 bps net per trade, hit rate 63%, Sharpe ~1.3 annualized, worst -166 bps, 5 of 7 years positive; ~3 bps gross in 2010-2019 |
 
 Bottom line: the drift returned after 2020 at roughly 30 to 40 bps a meeting, concentrated overnight and robust in level, but with seven independent years it is not conclusive, and it is not concentrated in high-VIX meetings. Other scheduled macro releases do not explain it.
+
+## Live record (after the holdout, `code/17_live_record.py`)
+Each scheduled meeting from October 2026 on is added to the site's Live record page with the same window and state, priced on one contract. The GitHub Actions workflow `live record` checks every weekday morning and downloads prices only when a meeting has passed that is not yet recorded (about eight times a year). It needs the repository secret `DATABENTO_API_KEY`. Locally: `export DATABENTO_API_KEY=...` then `make live`. Meeting dates are in `data/live/meetings.csv`: add new years there when the Fed publishes them. The 27 October 2027 meeting makes no policy decision and is recorded as a placebo.
 
 ## Layout
 `data/raw` (inputs, never edited; includes `fomc_release_times_verified.csv`), `data/processed`, `code` (numbered pipeline), `output` (tables, figures, raw run outputs), `paper` (LaTeX), `docs` (plan, amendment, referee review, data dictionary, run log).

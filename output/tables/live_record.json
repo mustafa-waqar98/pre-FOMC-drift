@@ -1,0 +1,75 @@
+{
+ "last_price_date": "2026-10-23",
+ "pool_days": 1546,
+ "pool_start": "2020-01-01",
+ "pool_mean_bp": 5.6,
+ "updated": "2026-12-23 22:32 UTC",
+ "n_recorded": 0,
+ "next_meeting": "2027-01-27",
+ "pending": [
+  "2026-10-28",
+  "2026-12-09"
+ ],
+ "meetings": [
+  {
+   "date": "2026-10-28",
+   "decision": 1,
+   "note": "",
+   "status": "awaiting data"
+  },
+  {
+   "date": "2026-12-09",
+   "decision": 1,
+   "note": "",
+   "status": "awaiting data"
+  },
+  {
+   "date": "2027-01-27",
+   "decision": 1,
+   "note": "",
+   "status": "upcoming"
+  },
+  {
+   "date": "2027-03-17",
+   "decision": 1,
+   "note": "",
+   "status": "upcoming"
+  },
+  {
+   "date": "2027-04-28",
+   "decision": 1,
+   "note": "",
+   "status": "upcoming"
+  },
+  {
+   "date": "2027-06-09",
+   "decision": 1,
+   "note": "",
+   "status": "upcoming"
+  },
+  {
+   "date": "2027-07-28",
+   "decision": 1,
+   "note": "",
+   "status": "upcoming"
+  },
+  {
+   "date": "2027-09-15",
+   "decision": 1,
+   "note": "",
+   "status": "upcoming"
+  },
+  {
+   "date": "2027-10-27",
+   "decision": 0,
+   "note": "strategy-only meeting with no policy decision (Fed release of 12 Nov 2026)",
+   "status": "upcoming"
+  },
+  {
+   "date": "2027-11-17",
+   "decision": 1,
+   "note": "moved from 8 Dec 2027 (Fed release of 12 Nov 2026)",
+   "status": "upcoming"
+  }
+ ]
+}

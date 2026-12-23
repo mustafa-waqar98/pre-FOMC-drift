@@ -7,6 +7,7 @@ on:
     branches: [main]
     paths: ["site/**", ".github/workflows/pages.yml"]
   workflow_dispatch:
+  workflow_call:      # used by live.yml after it commits a new meeting
 
 permissions:
   contents: read
@@ -25,6 +26,8 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main         # the latest main, including a commit just made by live.yml
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
