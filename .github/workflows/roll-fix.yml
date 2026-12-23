@@ -1,0 +1,29 @@
+name: roll fix (run by hand)
+
+# Re-prices the holdout windows that span a futures contract switch on one contract (code/18_roll_fix.py)
+# and commits the prices and results. Run it once from the Actions tab. Needs the secret DATABENTO_API_KEY.
+# Writes only data/roll_fix/ and output/*roll_fix*; the frozen outputs, paper and site are not touched.
+on:
+  workflow_dispatch:
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pandas numpy scipy databento
+      - env:
+          DATABENTO_API_KEY: ${{ secrets.DATABENTO_API_KEY }}
+        run: |
+          test -n "$DATABENTO_API_KEY" || { echo "::error::Add the DATABENTO_API_KEY secret first"; exit 1; }
+          python3 -I code/18_roll_fix.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898341+github-actions[bot]@users.noreply.github.com"
+          git add data/roll_fix output/T18_roll_fix.txt output/tables/roll_fix.json
+          git commit -m "Roll fix: same-contract prices for holdout windows" && git push || echo "nothing to commit"

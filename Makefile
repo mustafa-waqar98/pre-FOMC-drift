@@ -1,6 +1,6 @@
 # Reproducibility. The holdout scripts (08, 09) are run-once and deliberately NOT in `all`.
 PY = python3 -I
-.PHONY: all test dev report paper exploratory site
+.PHONY: all test dev report paper exploratory site live rollfix
 all: test dev report paper
 test:
 	for t in tests/test_*.py; do python3 $$t || exit 1; done
@@ -20,3 +20,8 @@ paper:
 	cd paper && latexmk -pdf -interaction=nonstopmode main.tex
 site:  # project website (reads saved outputs; deployed by .github/workflows/pages.yml)
 	$(PY) code/16_site.py
+live:  # live record of meetings after the holdout (needs DATABENTO_API_KEY when a meeting is due); then rebuild the site
+	$(PY) code/17_live_record.py
+	$(PY) code/16_site.py
+rollfix:  # re-price holdout windows that span a contract switch (docs/ROLL_ISSUE.md); needs DATABENTO_API_KEY
+	$(PY) code/18_roll_fix.py
