@@ -1,75 +1,167 @@
 {
- "last_price_date": "2026-10-23",
- "pool_days": 1546,
+ "last_price_date": "2026-12-22",
+ "pool_days": 1599,
  "pool_start": "2020-01-01",
- "pool_mean_bp": 5.6,
- "updated": "2026-12-23 22:32 UTC",
- "n_recorded": 0,
+ "pool_mean_bp": 5.2,
+ "updated": "2026-12-24 00:01 UTC",
+ "n_recorded": 2,
  "next_meeting": "2027-01-27",
- "pending": [
-  "2026-10-28",
-  "2026-12-09"
- ],
+ "pending": [],
+ "mean_window_bp": -1.2,
+ "mean_diff_bp": -34.0,
+ "positive": 1,
+ "mean_overnight_bp": 15.7,
+ "mean_after_bp": 19.5,
  "meetings": [
   {
    "date": "2026-10-28",
    "decision": 1,
    "note": "",
-   "status": "awaiting data"
+   "status": "recorded",
+   "window_bp": 14.5,
+   "overnight_bp": 8.4,
+   "morning_bp": 6.1,
+   "after_bp": 19.3,
+   "vix_lag": 16.68,
+   "anxious": 1.0,
+   "matched_bp": 25.8,
+   "diff_bp": -11.3,
+   "same_contract_fix": 0.0
   },
   {
    "date": "2026-12-09",
    "decision": 1,
    "note": "",
-   "status": "awaiting data"
+   "status": "recorded",
+   "window_bp": -16.9,
+   "overnight_bp": 23.0,
+   "morning_bp": -39.9,
+   "after_bp": 19.6,
+   "vix_lag": 18.21,
+   "anxious": 1.0,
+   "matched_bp": 39.8,
+   "diff_bp": -56.7,
+   "same_contract_fix": 0.0
   },
   {
    "date": "2027-01-27",
    "decision": 1,
    "note": "",
-   "status": "upcoming"
+   "status": "upcoming",
+   "window_bp": null,
+   "overnight_bp": null,
+   "morning_bp": null,
+   "after_bp": null,
+   "vix_lag": null,
+   "anxious": null,
+   "matched_bp": null,
+   "diff_bp": null,
+   "same_contract_fix": null
   },
   {
    "date": "2027-03-17",
    "decision": 1,
    "note": "",
-   "status": "upcoming"
+   "status": "upcoming",
+   "window_bp": null,
+   "overnight_bp": null,
+   "morning_bp": null,
+   "after_bp": null,
+   "vix_lag": null,
+   "anxious": null,
+   "matched_bp": null,
+   "diff_bp": null,
+   "same_contract_fix": null
   },
   {
    "date": "2027-04-28",
    "decision": 1,
    "note": "",
-   "status": "upcoming"
+   "status": "upcoming",
+   "window_bp": null,
+   "overnight_bp": null,
+   "morning_bp": null,
+   "after_bp": null,
+   "vix_lag": null,
+   "anxious": null,
+   "matched_bp": null,
+   "diff_bp": null,
+   "same_contract_fix": null
   },
   {
    "date": "2027-06-09",
    "decision": 1,
    "note": "",
-   "status": "upcoming"
+   "status": "upcoming",
+   "window_bp": null,
+   "overnight_bp": null,
+   "morning_bp": null,
+   "after_bp": null,
+   "vix_lag": null,
+   "anxious": null,
+   "matched_bp": null,
+   "diff_bp": null,
+   "same_contract_fix": null
   },
   {
    "date": "2027-07-28",
    "decision": 1,
    "note": "",
-   "status": "upcoming"
+   "status": "upcoming",
+   "window_bp": null,
+   "overnight_bp": null,
+   "morning_bp": null,
+   "after_bp": null,
+   "vix_lag": null,
+   "anxious": null,
+   "matched_bp": null,
+   "diff_bp": null,
+   "same_contract_fix": null
   },
   {
    "date": "2027-09-15",
    "decision": 1,
    "note": "",
-   "status": "upcoming"
+   "status": "upcoming",
+   "window_bp": null,
+   "overnight_bp": null,
+   "morning_bp": null,
+   "after_bp": null,
+   "vix_lag": null,
+   "anxious": null,
+   "matched_bp": null,
+   "diff_bp": null,
+   "same_contract_fix": null
   },
   {
    "date": "2027-10-27",
    "decision": 0,
    "note": "strategy-only meeting with no policy decision (Fed release of 12 Nov 2026)",
-   "status": "upcoming"
+   "status": "upcoming",
+   "window_bp": null,
+   "overnight_bp": null,
+   "morning_bp": null,
+   "after_bp": null,
+   "vix_lag": null,
+   "anxious": null,
+   "matched_bp": null,
+   "diff_bp": null,
+   "same_contract_fix": null
   },
   {
    "date": "2027-11-17",
    "decision": 1,
    "note": "moved from 8 Dec 2027 (Fed release of 12 Nov 2026)",
-   "status": "upcoming"
+   "status": "upcoming",
+   "window_bp": null,
+   "overnight_bp": null,
+   "morning_bp": null,
+   "after_bp": null,
+   "vix_lag": null,
+   "anxious": null,
+   "matched_bp": null,
+   "diff_bp": null,
+   "same_contract_fix": null
   }
  ]
 }
