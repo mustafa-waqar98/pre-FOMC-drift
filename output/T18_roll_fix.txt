@@ -1,0 +1,7 @@
+contract gap at the switch (new minus old contract, prior 4pm), bp: mean 46.2, range -68.9 to 123.3, n=25
+T18 roll fix (post-hoc). Same-contract prices. Meetings n=52 (affected 11), ordinary days n=1552 (affected 14)
+mean window 19.7 bp | calm a=3.2 (n=9) | anxious a+b=23.1 (se 20.4, wild p 0.376) | b=19.9 (wild p 0.314)
+vs 5 nearest-VIX ordinary days: 20.1 bp (cluster se 20.5, wild p 0.465, year-level t 0.92, p 0.394, 7 yrs)
+by year (vs matched): 2020: +114.5, 2021: -30.8, 2022: +78.9, 2023: +4.9, 2024: -11.6, 2025: +5.3, 2026: -26.2
+overnight part (prior 4pm to 9:45am), meetings: 16.9 bp; ordinary days: 2.6 bp
+VIX slope 6.23 bp per point (se 1.75)
