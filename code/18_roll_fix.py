@@ -96,6 +96,10 @@ say("vs 5 nearest-VIX ordinary days: %.1f bp (cluster se %.1f, wild p %.3f, year
     % (f.d.mean(), dse[0], wpd, ty, 2 * stats.t.sf(abs(ty), G - 1), G))
 say("by year (vs matched): " + ", ".join("%d: %+.1f" % (k, v) for k, v in ym.round(1).items()))
 say("overnight part (prior 4pm to 9:45am), meetings: %.1f bp; ordinary days: %.1f bp" % (f.ovn.mean() * B, nf.ovn.mean() * B))
+NEWS = pd.to_datetime(["2020-04-29", "2020-11-05"])
+g2 = f[~f.date.isin(NEWS)]
+_bn, _sn, _ = est.ols_cluster(g2.rb.values, np.column_stack([np.ones(len(g2)), g2.vix_lag.values]), g2.yr.values)
+say("VIX slope without 2020-04-29 and 2020-11-05: %.2f (se %.2f); mean %.1f bp" % (_bn[1], _sn[1], g2.rb.mean()))
 Xc = np.column_stack([np.ones(len(f)), f.vix_lag.values]); bc, sc, _ = est.ols_cluster(y, Xc, cl)
 say("VIX slope %.2f bp per point (se %.2f)" % (bc[1], sc[1]))
 
