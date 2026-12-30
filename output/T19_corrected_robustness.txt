@@ -1,0 +1,151 @@
+T19 every holdout check on same-contract prices (post-hoc). 52 meetings, 11 re-priced; 1552 ordinary days, 14 re-priced
+original prices: 153 saved numbers of code/13, 14, 15 reproduced. corrected prices: agrees with T18
+
+                                              original  corrected
+mean window, bp                                   38.3       19.7
+sd per meeting                                    80.9       74.7
+median                                            21.8        6.4
+windows above zero, of 52                           33         29
+ordinary days, mean                                3.9        3.8
+calm a                                            40.4        3.2
+  robust 95% low                                 -16.3      -32.7
+  robust 95% high                                 97.1       39.0
+  robust s.e.                                     24.6       15.5
+anxious a+b                                       37.8       23.1
+  s.e.                                            19.8       20.4
+  wild p                                         0.149      0.376
+anxious minus calm b                              -2.6       19.9
+  s.e.                                            21.9       18.4
+  wild p                                         0.946      0.314
+  95% low, t(6)                                  -56.2      -25.2
+  95% high, t(6)                                  51.0       65.0
+VIX slope, bp per point                           5.02       6.23
+  s.e.                                            2.02       1.75
+  wild p                                         0.217      0.132
+without the two 2020 news days
+  mean                                            30.0       10.7
+  anxious a+b                                     27.7       12.3
+  anxious minus calm                             -12.7        9.1
+    wild p                                       0.609      0.723
+  VIX slope                                       1.48       2.85
+    wild p                                       0.734      0.465
+  vs same-VIX days                                29.7       10.4
+without all three news days
+  mean                                            34.0       14.2
+  anxious a+b                                     32.6       16.7
+  anxious minus calm                              -7.8       13.6
+    wild p                                       0.672      0.486
+  VIX slope                                       1.77       3.11
+    wild p                                       0.634      0.206
+  vs same-VIX days                                34.0       14.3
+differences against ordinary days, bp
+5 nearest-VIX days, all                           38.7       20.1
+  cluster s.e.                                    18.8       20.5
+  wild p                                         0.096      0.465
+  year-level p                                   0.087      0.394
+  anxious                                         40.5       25.8
+  cluster s.e.                                    22.3       23.4
+  wild p                                         0.153      0.421
+  year-level p                                   0.101      0.325
+  calm                                            30.1       -7.1
+  cluster s.e.                                     5.0       10.0
+  wild p                                         0.265      0.771
+  year-level p                                   0.037      0.790
+  excluding 2020                                  26.9        5.4
+  cluster s.e.                                    17.2       16.7
+  wild p                                         0.164      0.899
+  year-level p                                   0.177      0.842
+overnight part                                    36.6       18.0
+  cluster s.e.                                    14.7       15.6
+  wild p                                         0.060      0.333
+  year-level p                                   0.045      0.322
+morning part                                       2.2        2.2
+  cluster s.e.                                     5.4        5.4
+  wild p                                         0.726      0.726
+  year-level p                                   0.706      0.706
+same weekday and VIX                              27.7        9.5
+  cluster s.e.                                    20.5       20.9
+  wild p                                         0.231      0.643
+  year-level p                                   0.270      0.778
+window ends 1:30pm                                39.3       20.7
+  cluster s.e.                                    17.8       19.5
+  wild p                                         0.096      0.431
+  year-level p                                   0.074      0.367
+no rf subtraction                                 38.8       20.2
+  cluster s.e.                                    18.9       20.4
+  wild p                                         0.096      0.448
+  year-level p                                   0.086      0.391
+after the statement                              -12.8      -12.8
+  cluster s.e.                                    10.7       10.7
+  wild p                                         0.272      0.272
+  year-level p                                   0.217      0.217
+same release status and VIX                       50.7       32.1
+  cluster s.e.                                    22.1       23.3
+  wild p                                         0.060      0.307
+  year-level p                                   0.059      0.230
+  meetings with no release                        39.7       19.8
+  cluster s.e.                                    29.4       28.5
+  wild p                                         0.236      0.534
+  year-level p                                   0.166      0.368
+  meetings with a release                         64.5       47.5
+  cluster s.e.                                    11.7       16.4
+  wild p                                         0.040      0.069
+  year-level p                                   0.007      0.064
+2020: gap to same-VIX days                       114.5      114.5
+2021: gap to same-VIX days                       -30.8      -30.8
+2022: gap to same-VIX days                        90.4       78.9
+2023: gap to same-VIX days                        31.6        4.9
+2024: gap to same-VIX days                        17.1      -11.6
+2025: gap to same-VIX days                        38.4        5.3
+2026: gap to same-VIX days                         7.2      -26.2
+leave out 2020                                    26.9        5.4
+leave out 2021                                    51.3       29.3
+leave out 2022                                    29.3        9.4
+leave out 2023                                    40.0       22.8
+leave out 2024                                    42.6       25.8
+leave out 2025                                    38.7       22.8
+leave out 2026                                    42.0       25.0
+single random match, median of 1,000              38.7       20.1
+  5th percentile                                  20.6        2.0
+  95th percentile                                 57.5       38.9
+frozen placebo draw (same seed), all              55.5       36.9
+  p, meetings as independent                     0.002      0.057
+ordinary Wednesday windows                         8.5        7.4
+VIX above 15.07: mean                             37.8       23.1
+  without the two 2020 news days                  27.7       12.3
+VIX above 18: mean                                51.6       39.9
+  without the two 2020 news days                  37.8       25.3
+VIX above 20: mean                                59.2       43.9
+  without the two 2020 news days                  41.5       24.8
+VIX above 25: mean                                69.5       69.5
+  without the two 2020 news days                  19.4       19.4
+Fed windows with a release, mean                  38.4       21.4
+Fed windows without, mean                         38.2       18.3
+ordinary days: release minus none                 -1.2       -1.7
+  wild p                                         0.851      0.782
+as a trade, after 1bp
+  net_mean                                        38.4       19.8
+  sd                                              80.8       74.5
+  hit_rate                                        0.63       0.56
+  sharpe_trade                                    0.48       0.27
+  sharpe_annual                                   1.34       0.75
+  worst                                           -166       -166
+  best                                             262        262
+  max_drawdown                                    -265       -265
+  total                                           1998       1030
+  total_excl_2020_news                            1510        543
+  2020                                             610        610
+  2021                                            -198       -198
+  2022                                             690        597
+  2023                                             208         -6
+  2024                                             409        180
+  2025                                             315         50
+  2026                                             -36       -203
+pooled with 2010-19 (129 meetings)
+  contrast                                        13.2       19.4
+  contrast_wild_p                                0.163      0.034
+  slope                                           3.47       4.08
+  slope_wild_p                                   0.075      0.053
+  leaving out the two 2020 news days: contrast 16.4 (wild p 0.056), slope 2.25 (wild p 0.133)
+  leaving out the two development meetings that span a switch: contrast 19.1 (wild p 0.041), slope 4.09 (wild p 0.060)
+development mean 2.8, without those two 2.1; anxious minus calm 19.2, without them 18.8

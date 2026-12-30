@@ -1,5 +1,7 @@
 # Referee-style self review (T12, 2026-11-09)
 
+The holdout numbers below are from the first run, before the contract correction of 2026-12-23. Corrected values are in `output/T19_corrected_robustness.txt`; see `docs/ROLL_ISSUE.md`.
+
 Build: `cd paper && latexmk -pdf main.tex` compiles with no errors, no undefined citations or references, no overfull boxes.
 
 ## Main concerns

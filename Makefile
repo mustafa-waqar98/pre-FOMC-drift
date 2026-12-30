@@ -1,6 +1,6 @@
 # Reproducibility. The holdout scripts (08, 09) are run-once and deliberately NOT in `all`.
 PY = python3 -I
-.PHONY: all test dev report paper exploratory site live rollfix
+.PHONY: all test dev report paper exploratory site live rollfix corrected
 all: test dev report paper
 test:
 	for t in tests/test_*.py; do python3 $$t || exit 1; done
@@ -25,3 +25,6 @@ live:  # live record of meetings after the holdout (needs DATABENTO_API_KEY when
 	$(PY) code/16_site.py
 rollfix:  # re-price holdout windows that span a contract switch (docs/ROLL_ISSUE.md); needs DATABENTO_API_KEY
 	$(PY) code/18_roll_fix.py
+corrected:  # every holdout number on same-contract prices, from the saved prices (no key needed)
+	$(PY) code/18_roll_fix.py --offline
+	$(PY) code/19_corrected_robustness.py
